@@ -1,0 +1,78 @@
+---
+version: "2.0"
+
+services:
+  dealdive:
+    # IMPORTANT: replace <your-dockerhub-username> before deploying.
+    # After you run `scripts/akash-deploy.sh`, this image will be rebuilt + pushed automatically.
+    image: docker.io/YOUR_DOCKERHUB_USERNAME/dealdive:latest
+    expose:
+      - port: 3000
+        as: 80
+        proto: tcp
+        accept:
+          - dealdive.local
+        to:
+          - global: true
+    env:
+      # Node + Next.js
+      - NODE_ENV=production
+      - PORT=3000
+      - NEXT_TELEMETRY_DISABLED=1
+
+      # LLM providers — paste your real keys here (or via the Akash console env UI)
+      - LLM_PROVIDER=bedrock
+      - AWS_REGION=us-east-1
+      - AWS_BEARER_TOKEN_BEDROCK=
+      - AWS_ACCESS_KEY_ID=
+      - AWS_SECRET_ACCESS_KEY=
+      - BEDROCK_MODEL_ID=anthropic.claude-3-5-sonnet-20241022-v2:0
+      - OPENAI_API_KEY=
+      - OPENAI_MODEL=gpt-4o-mini
+
+      # Live web layer
+      - TINYFISH_API_KEY=
+      - TINYFISH_BASE_URL=https://agent.tinyfish.ai
+
+      # Cache
+      - REDIS_URL=
+
+      # Senso (AI consensus + cited.md publisher)
+      - SENSO_API_KEY=
+      - SENSO_BASE_URL=https://api.senso.ai
+      - SENSO_HANDLE=dealdive
+
+      # Vapi
+      - NEXT_PUBLIC_VAPI_PUBLIC_KEY=
+      - NEXT_PUBLIC_VAPI_ASSISTANT_ID=
+
+      # Positioning
+      - GUILD_WORKSPACE_URL=https://app.guild.ai/users/info-stats-ai/workspaces/im_omkar/agents
+
+profiles:
+  compute:
+    dealdive:
+      resources:
+        cpu:
+          units: 1.0
+        memory:
+          size: 1Gi
+        storage:
+          - size: 2Gi
+  placement:
+    akash:
+      attributes:
+        host: akash
+      signedBy:
+        anyOf:
+          - akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63
+      pricing:
+        dealdive:
+          denom: uakt
+          amount: 10000
+
+deployment:
+  dealdive:
+    akash:
+      profile: dealdive
+      count: 1

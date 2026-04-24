@@ -1,0 +1,9 @@
+node_modules
+.next
+.data
+.env*
+!.env.local.example
+.git
+.DS_Store
+npm-debug.log*
+*.log
