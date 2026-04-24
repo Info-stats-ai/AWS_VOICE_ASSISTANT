@@ -1,0 +1,20 @@
+# Same graph as graph.local.yaml but with host.docker.internal for the Cosmo router container.
+
+version: 1
+subgraphs:
+  - name: weekend-core
+    routing_url: http://host.docker.internal:3000/api/subgraphs/weekend
+    schema:
+      file: ../subgraphs/weekend.graphql
+  - name: contacts-facebook
+    routing_url: http://host.docker.internal:3000/api/subgraphs/facebook
+    schema:
+      file: ../subgraphs/facebook.graphql
+  - name: contacts-whatsapp
+    routing_url: http://host.docker.internal:3000/api/subgraphs/whatsapp
+    schema:
+      file: ../subgraphs/whatsapp.graphql
+  - name: contacts-sms
+    routing_url: http://host.docker.internal:3000/api/subgraphs/sms
+    schema:
+      file: ../subgraphs/sms.graphql

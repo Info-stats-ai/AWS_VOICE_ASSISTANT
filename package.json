@@ -6,12 +6,21 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "cosmo:compose:local": "wgc router compose -i ./wundergraph/cosmo/graph.local.yaml -o ./wundergraph/cosmo/router.execution.local.json",
+    "cosmo:compose:docker": "wgc router compose -i ./wundergraph/cosmo/graph.docker.yaml -o ./wundergraph/cosmo/router.execution.docker.json",
+    "cosmo:router:up": "docker compose -f docker-compose.cosmo.yml up",
+    "cosmo:publish:facebook": "wgc subgraph publish contacts-facebook --schema ./wundergraph/subgraphs/facebook.graphql",
+    "cosmo:publish:whatsapp": "wgc subgraph publish contacts-whatsapp --schema ./wundergraph/subgraphs/whatsapp.graphql",
+    "cosmo:publish:sms": "wgc subgraph publish contacts-sms --schema ./wundergraph/subgraphs/sms.graphql"
   },
   "dependencies": {
+    "@apollo/subgraph": "^2.13.3",
     "@aws-sdk/client-bedrock-runtime": "^3.1036.0",
     "@vapi-ai/web": "^2.5.2",
     "better-sqlite3": "^12.9.0",
+    "graphql": "^16.13.2",
     "ioredis": "^5.10.1",
     "nanoid": "^5.1.9",
     "next": "16.2.4",
@@ -29,6 +38,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.4"
   }
 }

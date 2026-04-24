@@ -1,0 +1,47 @@
+# Graph-shaped contract mirroring POST /api/supergraph (operationName + variables).
+# Implement with WunderGraph Cosmo / OSS when promoting beyond the Next BFF.
+
+# --- Planner subgraph ---
+# operationName: PlanGenerate
+# variables: { transcript, userId, mode?, language?, lat?, lon?, provider? }
+
+# operationName: PlaceSearch
+# variables: { query, userId, lat?, lon?, language? }
+
+# --- Contacts subgraph ---
+# operationName: FriendList
+# variables: { userId }  (GET /api/friends)
+
+# operationName: SyntheticContacts
+# variables: { userId, count?, seed? }  (GET /api/contacts/synthetic)
+
+# --- Invites / availability (existing) ---
+# InviteCreate, InviteRespond, AvailabilityQuery
+
+# --- Outreach subgraph (synthetic) ---
+# operationName: OutreachPreview
+# variables: { userId, planTitle?, planDescription?, contactIds?, useRealContacts?, language? }
+
+# operationName: OutreachSimulate
+# variables: { userId, channel: "whatsapp"|"instagram"|"sms", recipientLabel? }
+
+# --- Imports subgraph ---
+# operationName: ImportPreview
+# variables: { userId, format: "csv"|"json", payload }
+
+# operationName: CalendarStatus
+# variables: { userId }
+
+# operationName: CalendarFreeBusy
+# variables: { userId, from: "2026-04-20", to: "2026-04-27", timeZone?, seed? }
+
+# operationName: FriendRecommendations
+# variables: { userId, transcript, timeZone?, language?, blendImported?, contactCount? }
+
+# --- Cosmo federation channel subgraphs (GraphQL POST on Next; see wundergraph/subgraphs/*.graphql) ---
+# facebookSyntheticProfiles(seed, limit)  → POST /api/subgraphs/facebook
+# whatsappSyntheticContacts(seed, limit)  → POST /api/subgraphs/whatsapp
+# smsSyntheticContacts(seed, limit)       → POST /api/subgraphs/sms
+
+# --- Diligence (gated by FEATURE_DILIGENCE_ENABLED) ---
+# DealDive, LocalGuide, …

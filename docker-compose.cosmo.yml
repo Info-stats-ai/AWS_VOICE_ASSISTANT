@@ -1,0 +1,25 @@
+# WunderGraph Cosmo Router — local federated entrypoint (GraphQL POST /graphql).
+#
+# Prereq: compose execution config and have Next.js subgraphs reachable from the container.
+#   npm run cosmo:compose:docker
+#   npm run dev   # port 3000
+#
+# Then:
+#   docker compose -f docker-compose.cosmo.yml up
+#
+# Router: http://localhost:3002/graphql  health: http://localhost:3002/health
+
+services:
+  cosmo-router:
+    image: ghcr.io/wundergraph/cosmo/router:latest
+    pull_policy: if_not_present
+    ports:
+      - "3002:3002"
+    environment:
+      LISTEN_ADDR: "0.0.0.0:3002"
+      JSON_LOG: "false"
+      EXECUTION_CONFIG_FILE_PATH: "/config/router.execution.json"
+      # Local demo: no Cosmo Cloud control plane
+      DEV_MODE: "true"
+    volumes:
+      - ./wundergraph/cosmo/router.execution.docker.json:/config/router.execution.json:ro

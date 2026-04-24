@@ -1,0 +1,38 @@
+# Core weekend planner subgraph — friend availability ranking + dual voice/screen copy.
+# Compose locally: `npm run cosmo:compose:local` (see docs/COSMO_LOCAL.md).
+
+extend schema
+  @link(
+    url: "https://specs.apollo.dev/federation/v2.3"
+    import: []
+  )
+
+type Query {
+  weekendHealth: String!
+  friendRecommendations(
+    userId: String!
+    transcript: String!
+    timeZone: String
+    languageCode: String
+    blendImported: Boolean
+  ): FriendRecommendationsResult!
+}
+
+type FriendRecommendation {
+  contactId: ID!
+  displayName: String!
+  score: Float!
+  summaryLine: String!
+  availabilityNote: String!
+  channelNote: String!
+  activityFitNote: String!
+}
+
+type FriendRecommendationsResult {
+  spoken: String!
+  screen: String!
+  highlights: [String!]!
+  dataMode: String!
+  calendarMode: String!
+  recommendations: [FriendRecommendation!]!
+}

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DealDive — AI Diligence Agent for Investors",
+  title: "Weekend Planner — Voice-First Plan Recovery",
   description:
-    "Voice-first, governed AI diligence agent. Live web research, firm memory, hash-chained audit log, model-neutral.",
+    "Voice-first weekend recovery planner. Generate plans, find places, invite friends, and coordinate availability.",
 };
 
 export default function RootLayout({
@@ -13,8 +13,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="bg-neutral-950 text-neutral-100 antialiased min-h-screen">
+    <html lang="en" suppressHydrationWarning>
+      <body
+        className="bg-stone-950 text-stone-100 antialiased min-h-screen"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>

@@ -1,0 +1,26 @@
+# Synthetic Messenger-style personas — NOT real Meta / Facebook data.
+# Publish: wgc subgraph publish contacts-facebook (see docs/COSMO_LOCAL.md)
+
+extend schema
+  @link(
+    url: "https://specs.apollo.dev/federation/v2.3"
+    import: []
+  )
+
+type Query {
+  facebookSyntheticProfiles(seed: String, limit: Int): [FacebookSyntheticProfile!]!
+}
+
+type FacebookSyntheticProfile {
+  id: ID!
+  displayName: String!
+  relationshipLabel: String!
+  messengerThreadSnippet: String!
+  lastActiveLabel: String!
+  neighborhood: String!
+  interestTags: [String!]!
+  weekendVibe: String!
+  replySpeedScore: Float!
+  inviteWarmthScore: Float!
+  dataMode: String!
+}

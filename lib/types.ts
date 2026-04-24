@@ -74,11 +74,56 @@ export type AuditEvent = {
     | "db.write"
     | "audit.append"
     | "senso.geo.query"
-    | "senso.cited.publish";
+    | "senso.cited.publish"
+    | "localguide.nominatim"
+    | "wundergraph.route"
+    // Planner events
+    | "planner.generate"
+    | "planner.cache.hit"
+    | "planner.cache.write"
+    | "places.search"
+    | "contact.add"
+    | "contact.remove"
+    | "invite.create"
+    | "invite.accept"
+    | "invite.decline"
+    | "invite.expire"
+    | "availability.optin"
+    | "availability.optout"
+    | "availability.query"
+    | "ratelimit.exceeded"
+    | "outreach.preview"
+    | "outreach.simulate"
+    | "synthetic.contacts"
+    | "import.preview"
+    | "calendar.status.query"
+    | "calendar.freebusy.synthetic"
+    | "calendar.oauth.start"
+    | "calendar.oauth.callback"
+    | "friends.recommend"
+    | "calendar.roster.view";
   actor: string;
   detail: Record<string, unknown>;
   prevHash: string;
   thisHash: string;
+};
+
+/** One place row for local retail / nearby search (OSM Nominatim). */
+export type LocalPlace = {
+  id: string;
+  name: string;
+  address: string;
+  category: string;
+  lat: number;
+  lon: number;
+  mapUrl: string;
+};
+
+export type LocalGuideResponse = {
+  query: string;
+  places: LocalPlace[];
+  spokenSummary: string;
+  backend: "nominatim" | "mock";
 };
 
 export type ResearchBundle = {
@@ -94,19 +139,51 @@ export type ResearchBundle = {
   };
 };
 
-export const ROLE_TOOLS: Record<Role, string[]> = {
-  analyst: ["tinyfish.search", "tinyfish.fetch", "llm.invoke"],
-  partner: ["tinyfish.search", "tinyfish.fetch", "llm.invoke", "memo.export"],
+/** Diligence-era role tools — preserved for backward compat when FEATURE_DILIGENCE_ENABLED. */
+const DILIGENCE_TOOLS: Record<Role, string[]> = {
+  analyst: ["tinyfish.search", "tinyfish.fetch", "llm.invoke", "localguide.search"],
+  partner: ["tinyfish.search", "tinyfish.fetch", "llm.invoke", "memo.export", "localguide.search"],
+  compliance: ["tinyfish.search", "tinyfish.fetch", "llm.invoke", "memo.export", "audit.export_sec", "localguide.search"],
+};
+
+/** Planner role tools. */
+const PLANNER_TOOLS: Record<Role, string[]> = {
+  analyst: [
+    "planner.generate", "places.search", "friends.list", "friends.manage",
+    "invites.create", "invites.respond", "availability.manage", "availability.query",
+    "outreach.preview", "outreach.simulate", "synthetic.contacts", "import.preview",
+    "calendar.status", "calendar.freebusy",
+  ],
+  partner: [
+    "planner.generate", "places.search", "friends.list", "friends.manage",
+    "invites.create", "invites.respond", "availability.manage", "availability.query",
+    "plan.export",
+    "outreach.preview", "outreach.simulate", "synthetic.contacts", "import.preview",
+    "calendar.status", "calendar.freebusy", "calendar.oauth.start", "friends.recommend",
+  ],
   compliance: [
-    "tinyfish.search",
-    "tinyfish.fetch",
-    "llm.invoke",
-    "memo.export",
-    "audit.export_sec",
+    "planner.generate", "places.search", "friends.list", "friends.manage",
+    "invites.create", "invites.respond", "availability.manage", "availability.query",
+    "plan.export", "audit.export",
+    "outreach.preview", "outreach.simulate", "synthetic.contacts", "import.preview",
+    "calendar.status", "calendar.freebusy", "friends.recommend",
   ],
 };
 
+export const ROLE_TOOLS: Record<Role, string[]> = {
+  analyst: [...(isDiligenceEnabled() ? DILIGENCE_TOOLS.analyst : []), ...PLANNER_TOOLS.analyst],
+  partner: [...(isDiligenceEnabled() ? DILIGENCE_TOOLS.partner : []), ...PLANNER_TOOLS.partner],
+  compliance: [...(isDiligenceEnabled() ? DILIGENCE_TOOLS.compliance : []), ...PLANNER_TOOLS.compliance],
+};
+
 export const PROMPT_VERSION = "dealdive-v1.0.0";
+export const PLANNER_PROMPT_VERSION = "planner-v1.0.0";
+
+/** Feature flag: when false, diligence routes/seeds/imports are disabled. */
+export function isDiligenceEnabled(): boolean {
+  if (typeof process === "undefined") return false;
+  return process.env.FEATURE_DILIGENCE_ENABLED === "true";
+}
 
 export type Language = {
   code: string;

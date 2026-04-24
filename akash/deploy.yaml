@@ -34,8 +34,12 @@ services:
       - TINYFISH_API_KEY=
       - TINYFISH_BASE_URL=https://agent.tinyfish.ai
 
-      # Cache
+      # Cache — set in production; see README
       - REDIS_URL=
+      - REDIS_REQUIRED_IN_PRODUCTION=false
+
+      # Optional: external graph router; POST /api/supergraph forwards the same body
+      - COSMO_ROUTER_URL=
 
       # Senso (AI consensus + cited.md publisher)
       - SENSO_API_KEY=
@@ -48,6 +52,17 @@ services:
 
       # Positioning
       - GUILD_WORKSPACE_URL=https://app.guild.ai/users/info-stats-ai/workspaces/im_omkar/agents
+
+      # Weekend Planner
+      - FEATURE_DILIGENCE_ENABLED=false
+      - PLANNER_PROMPT_VERSION=planner-v1.0.0
+      - PLAN_CACHE_TTL_SECONDS=86400
+      - PLACE_CACHE_TTL_SECONDS=3600
+      - INVITE_TTL_SECONDS=259200
+      - RATE_LIMIT_PLAN_MAX=20
+      - RATE_LIMIT_PLAN_WINDOW=60
+      - RATE_LIMIT_PLACES_MAX=60
+      - RATE_LIMIT_PLACES_WINDOW=60
 
 profiles:
   compute:

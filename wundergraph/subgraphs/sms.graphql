@@ -1,0 +1,25 @@
+# Synthetic SMS-first contacts — masked phone hints only, NOT real subscriber data.
+# Publish: wgc subgraph publish contacts-sms (see docs/COSMO_LOCAL.md)
+
+extend schema
+  @link(
+    url: "https://specs.apollo.dev/federation/v2.3"
+    import: []
+  )
+
+type Query {
+  smsSyntheticContacts(seed: String, limit: Int): [SmsSyntheticContact!]!
+}
+
+type SmsSyntheticContact {
+  id: ID!
+  displayName: String!
+  maskedPhoneHint: String!
+  carrierRegionGuess: String!
+  smsOptInSynthetic: Boolean!
+  lastTextRecency: String!
+  neighborhood: String!
+  replySpeedScore: Float!
+  inviteWarmthScore: Float!
+  dataMode: String!
+}

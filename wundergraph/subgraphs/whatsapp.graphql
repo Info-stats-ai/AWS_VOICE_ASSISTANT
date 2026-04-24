@@ -1,0 +1,26 @@
+# Synthetic WhatsApp-style roster — NOT real WhatsApp / Meta data.
+# Publish: wgc subgraph publish contacts-whatsapp (see docs/COSMO_LOCAL.md)
+
+extend schema
+  @link(
+    url: "https://specs.apollo.dev/federation/v2.3"
+    import: []
+  )
+
+type Query {
+  whatsappSyntheticContacts(seed: String, limit: Int): [WhatsappSyntheticContact!]!
+}
+
+type WhatsappSyntheticContact {
+  id: ID!
+  displayName: String!
+  groupChatTitle: String
+  lastSeenLabel: String!
+  aboutStatus: String!
+  neighborhood: String!
+  interestTags: [String!]!
+  voiceNoteFriendly: Boolean!
+  replySpeedScore: Float!
+  inviteWarmthScore: Float!
+  dataMode: String!
+}

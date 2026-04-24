@@ -16,6 +16,7 @@ import {
   DealMemo,
   LLMProvider,
   PROMPT_VERSION,
+  isDiligenceEnabled,
   languageByCode,
 } from "@/lib/types";
 import { fetchAiConsensus, publishToCitedMd, sensoBackend } from "@/lib/senso";
@@ -32,6 +33,13 @@ function pickProvider(req: NextRequest): LLMProvider {
 }
 
 export async function POST(req: NextRequest) {
+  if (!isDiligenceEnabled()) {
+    return NextResponse.json(
+      { ok: false, error: "diligence features are disabled" },
+      { status: 404 },
+    );
+  }
+
   const body = (await req.json().catch(() => ({}))) as {
     company?: string;
     userId?: string;

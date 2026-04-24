@@ -1,8 +1,10 @@
-# Deploying DealDive on Akash
+# Deploying Weekend Planner on Akash
 
-Akash is a decentralized cloud. We deploy DealDive's Docker image to Akash via the Akash Console — no devops, no K8s, no AWS bill.
+Akash is a decentralized cloud. The same Docker image (Chainguard-based Node) runs the **Weekend Planner** app on the Akash Console — no heavy DevOps, no hyperscaler lock-in.
 
-**Pitch:** *"DealDive runs on decentralized GPUs. When a firm's InfoSec team asks whether their diligence data is sitting inside AWS us-east-1, the answer is no — it's distributed."*
+**Persistence:** the app uses **SQLite** under `.data/dealdive.db` by default. For production, **mount a volume** to that path or move to **Postgres** (see [docs/POSTGRES_MIGRATION.md](../docs/POSTGRES_MIGRATION.md)). Set **`REDIS_URL`** in the deployment env for shared cache, rate limits, and invite hot keys.
+
+**Pitch:** *"The planner runs on decentralized compute — pair it with explicit user-consent social features and a tamper-evident audit trail."*
 
 ## Prerequisites
 
@@ -51,7 +53,7 @@ Open `akash/deploy.yaml`, replace `YOUR_DOCKERHUB_USERNAME` with your actual Doc
 3. Click **Create Deployment** — wait for providers to bid (~10 sec)
 4. Pick the cheapest provider → **Accept Bid**
 5. In ~30 seconds your deployment goes live
-6. Click **LEASES** tab → find the public URI → that's your deployed DealDive URL
+6. Click **LEASES** tab → find the public URI → that's your deployed app URL
 
 ## Resource profile
 
@@ -69,4 +71,4 @@ Open `akash/deploy.yaml`, replace `YOUR_DOCKERHUB_USERNAME` with your actual Doc
 
 ## Post-deploy demo line
 
-> *"This DealDive instance is running live on Akash, on decentralized compute, at one-fifth the cost of AWS. Same product, no vendor lock-in. This is what the agentic web actually looks like in production."*
+> *"Weekend Planner is running on Akash — decentralized edge compute, with Redis and optional external graph routing for the same `/api/supergraph` contract."*
